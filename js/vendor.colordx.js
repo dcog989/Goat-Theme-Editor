@@ -1,924 +1,972 @@
-// node_modules/@colordx/core/dist/chunk-IOXRZECH.mjs
-var t = (n, r, e) => Math.min(Math.max(n, r), e);
-var s = (n, r = 0) => {
-    const e = 10 ** r;
-    return Math.round(e * n) / e;
+// node_modules/@colordx/core/dist/chunk-LXVV262S.mjs
+var E = (e, r, n) => e > r ? e < n ? e : n : r;
+var M = (e, r = 0) => {
+  let n = r > 0 ? 10 ** (r < 20 ? r : 20) : 1;
+  return Math.round(n * e) / n || 0;
 };
-var u = (n) => (n >= 0 && n < 360 ? n : ((n % 360) + 360) % 360);
-var m = { deg: 1, grad: 0.9, turn: 360, rad: 360 / (2 * Math.PI) };
-var i = (n) => typeof n === 'number';
-var c = (n) => (Number.isNaN(n) ? 0 : n);
-var p = (n) => typeof n === 'object' && n !== null && !Array.isArray(n);
-var a = (n, r) => r.every((e) => e in n);
-var o = '[+-]?\\d*\\.?\\d+';
-var N = `(?:none|${o})`;
-var x = (n) => (n.toLowerCase() === 'none' ? 0 : Number(n));
-
-// node_modules/@colordx/core/dist/chunk-RJNXPIQM.mjs
-var h = Array.from({ length: 256 }, (_t2, r) => r.toString(16).padStart(2, '0'));
-var n = (t2) => h[t(Math.round(t2), 0, 255)];
-var s2 = (t2) => (t2 & 15) + 9 * (t2 >> 6);
-var a2 = (t2, r) => (s2(t2.charCodeAt(r)) << 4) | s2(t2.charCodeAt(r + 1));
-var i2 = /^#([0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/i;
-var p2 = (t2) => {
-    if (typeof t2 !== 'string') return null;
-    const r = t2.trim();
-    if (!i2.test(r)) return null;
-    const o2 = r.length;
-    if (o2 === 4 || o2 === 5) {
-        const e = s2(r.charCodeAt(1)),
-            c2 = s2(r.charCodeAt(2)),
-            b$1 = s2(r.charCodeAt(3)),
-            l = o2 === 5 ? s2(r.charCodeAt(4)) : 15;
-        return { r: e | (e << 4), g: c2 | (c2 << 4), b: b$1 | (b$1 << 4), alpha: s((l | (l << 4)) / 255, 3) };
+var _ = (e) => e >= 0 && e < 360 ? e : (e % 360 + 360) % 360 || 0;
+var w = { deg: 1, grad: 0.9, turn: 360, rad: 360 / (2 * Math.PI) };
+var v = (e) => typeof e == "number";
+var P = (e) => Number.isNaN(e) ? 0 : e;
+var W = (e) => typeof e == "object" && e !== null && !Array.isArray(e);
+var A = (e) => e === 32 || e === 9 || e === 10 || e === 13 || e === 12;
+var I = (e) => {
+  let r = 0, n = e.length;
+  for (;r < n && A(e.charCodeAt(r)); )
+    r++;
+  for (;n > r && A(e.charCodeAt(n - 1)); )
+    n--;
+  return r === 0 && n === e.length ? e : e.slice(r, n);
+};
+var L = (e, r) => r < 7 ? e : e.replace(/-?\d+(?:\.(\d+))?e-(\d+)/g, (n, t, c) => Number(n).toFixed((t?.length ?? 0) + Number(c)));
+var O = (e) => e > 0 ? e < 255 ? Math.round(e) : 255 : 0;
+var $ = (e) => e > 0 ? e < 1 ? Math.round(e * 1000) / 1000 : 1 : 0;
+var z = (e) => {
+  let r = e.a;
+  return r === undefined ? 1 : r;
+};
+var y = (e) => typeof e?._rawRgb == "function";
+var H = (e, r, n = false) => {
+  if (n)
+    return new RangeError(`${e}: this color is invalid`);
+  if (y(r))
+    return new RangeError(`${e}: the Colordx passed in is invalid`);
+  let t;
+  try {
+    t = typeof r == "string" ? JSON.stringify(r) : JSON.stringify(r) ?? String(r);
+  } catch {
+    t = String(r);
+  }
+  return new RangeError(`${e}: ${t} is not a valid color`);
+};
+var S = new Set(["lab", "lch", "xyz-d65", "okhsl", "okhsv", "display-p3", "rec2020", "a98-rgb", "prophoto-rgb", "srgb-linear"]);
+var T = (e) => {
+  let r = e.colorSpace;
+  return typeof r == "string" && S.has(r);
+};
+var d = 0;
+var m = false;
+var g = false;
+var i = (e, r, n) => {
+  for (;r < n && A(e.charCodeAt(r)); )
+    r++;
+  return r;
+};
+var R = (e, r, n) => {
+  g = false;
+  let t = e.charCodeAt(r);
+  if ((t | 32) === 110)
+    return n - r >= 4 && (e.charCodeAt(r + 1) | 32) === 111 && (e.charCodeAt(r + 2) | 32) === 110 && (e.charCodeAt(r + 3) | 32) === 101 ? (d = r + 4, g = true, 0) : NaN;
+  let c = r, l = 1;
+  t === 43 ? r++ : t === 45 && (l = -1, r++);
+  let u = 0, a = 0, s = 1;
+  for (;r < n; ) {
+    let o = e.charCodeAt(r) - 48;
+    if (o < 0 || o > 9)
+      break;
+    u = u * 10 + o, a++, r++;
+  }
+  let f = a;
+  if (r < n && e.charCodeAt(r) === 46) {
+    r++;
+    let o = 0;
+    for (;r < n; ) {
+      let p = e.charCodeAt(r) - 48;
+      if (p < 0 || p > 9)
+        break;
+      u = u * 10 + p, s *= 10, a++, o++, r++;
     }
-    return { r: a2(r, 1), g: a2(r, 3), b: a2(r, 5), alpha: o2 === 9 ? s(a2(r, 7) / 255, 3) : 1 };
-};
-var x2 = ({ r: t2, g: r, b: o2, alpha: e }) => {
-    const c2 = `#${n(t2)}${n(r)}${n(o2)}`;
-    return e < 1 ? c2 + n(e * 255) : c2;
-};
-var f = ({ r: t2, g: r, b: o2, alpha: e }) => `#${n(t2)}${n(r)}${n(o2)}${n(e * 255)}`;
-
-// node_modules/@colordx/core/dist/chunk-YLJRINFM.mjs
-var s3 = (r) => {
-    const n2 = Math.abs(r),
-        e = n2 <= 0.04045 ? n2 / 12.92 : ((n2 + 0.055) / 1.055) ** 2.4;
-    return r < 0 ? -e : e;
-};
-var a3 = (r) => {
-    const n2 = Math.abs(r),
-        e = n2 <= 0.0031308 ? 12.92 * n2 : 1.055 * n2 ** (1 / 2.4) - 0.055;
-    return r < 0 ? -e : e;
-};
-var t2 = 1.09929682680944;
-var o2 = 0.018053968510807;
-var b = (r) => {
-    const n2 = Math.abs(r),
-        e = n2 < o2 * 4.5 ? n2 / 4.5 : ((n2 + t2 - 1) / t2) ** (1 / 0.45);
-    return r < 0 ? -e : e;
-};
-
-// node_modules/@colordx/core/dist/chunk-Q3O3QQ4H.mjs
-var $ = (s4) => ({ r: t(s4.r, 0, 255), g: t(s4.g, 0, 255), b: t(s4.b, 0, 255), alpha: t(s(s4.alpha, 3), 0, 1) });
-var x3 = (s4) => {
-    if (!p(s4)) return null;
-    const n2 = s4.colorSpace;
-    if (n2 === 'display-p3' || n2 === 'rec2020' || !a(s4, ['r', 'g', 'b'])) return null;
-    const { r: e, g: t3, b: c2, alpha: l = 1 } = s4;
-    return !i(e) || !i(t3) || !i(c2) || !i(l) ? null : $({ r: c(e), g: c(t3), b: c(c2), alpha: c(l) });
-};
-var y = new RegExp(
-    `^rgba?\\(\\s*(?<r>${N})(?<rp>%?)\\s*(?:,\\s*(?<g_c>${N})(?<gp_c>%?)\\s*,\\s*(?<b_c>${N})(?<bp_c>%?)(?:\\s*,\\s*(?<al_c>${N})(?<alp_c>%?))?\\s*|\\s+(?<g_s>${N})(?<gp_s>%?)\\s+(?<b_s>${N})(?<bp_s>%?)(?:\\s*/\\s*(?<al_s>${N})(?<alp_s>%?))?\\s*)\\)$`,
-    'i'
-);
-var N2 = (s4) => {
-    if (typeof s4 !== 'string') return null;
-    const n2 = y.exec(s4.trim())?.groups;
-    if (!n2) return null;
-    const e = n2.g_c !== undefined,
-        t3 = n2.g_c ?? n2.g_s,
-        c2 = n2.b_c ?? n2.b_s,
-        l$1 = !!n2.rp,
-        _ = !!(n2.gp_c ?? n2.gp_s),
-        b2 = !!(n2.bp_c ?? n2.bp_s),
-        m2 = l$1 ? (x(n2.r) / 100) * 255 : x(n2.r),
-        w = _ ? (x(t3) / 100) * 255 : x(t3),
-        d = b2 ? (x(c2) / 100) * 255 : x(c2);
-    if (e && (l$1 !== _ || _ !== b2 || /^none$/i.test(n2.r) || /^none$/i.test(t3) || /^none$/i.test(c2))) return null;
-    const g = n2.al_c ?? n2.al_s,
-        h2 = !!(n2.alp_c ?? n2.alp_s);
-    if (e && g !== undefined && /^none$/i.test(g)) return null;
-    const k = g === undefined ? 1 : x(g) / (h2 ? 100 : 1);
-    return $({ r: m2, g: w, b: d, alpha: k });
-};
-
-// node_modules/@colordx/core/dist/chunk-OX5CMKKI.mjs
-var U = 0.4122214708;
-var z = 0.5363325363;
-var q = 0.0514459929;
-var D = 0.2119034982;
-var H = 0.6806995451;
-var J = 0.1073969566;
-var P = 0.0883024619;
-var Q = 0.2817188376;
-var V = 0.6299787005;
-var W = 0.2104542553;
-var X = 0.793617785;
-var Y = -0.0040720468;
-var Z = 1.9779984951;
-var nn = -2.428592205;
-var on = 0.4505937099;
-var rn = 0.0259040371;
-var tn = 0.7827717662;
-var sn = -0.808675766;
-var I = 0.3963377774;
-var S = 0.2158037573;
-var O = -0.1055613458;
-var B = -0.0638541728;
-var h2 = -0.0894841775;
-var x4 = -1.291485548;
-var A = 4.0767416613;
-var C = -3.3077115904;
-var w = 0.2309699287;
-var T = -1.2684380041;
-var y2 = 2.6097574007;
-var G = -0.3413193963;
-var d = -0.0041960865;
-var N3 = -0.7034186145;
-var $2 = 1.7076147009;
-var cn = (o3, n2, r) => {
-    const t3 = Math.cbrt(U * o3 + z * n2 + q * r),
-        s4 = Math.cbrt(D * o3 + H * n2 + J * r),
-        c2 = Math.cbrt(P * o3 + Q * n2 + V * r);
-    return [W * t3 + X * s4 + Y * c2, Z * t3 + nn * s4 + on * c2, rn * t3 + tn * s4 + sn * c2];
-};
-var Mn = ({ r: o3, g: n2, b: r, alpha: t3 }) => {
-    const [s4, c2, e] = cn(s3(o3 / 255), s3(n2 / 255), s3(r / 255));
-    return { l: s4, a: c2, b: e, alpha: t3 };
-};
-var j = ({ l: o3, a: n2, b: r, alpha: t3 }) => {
-    const [s4, c2, e] = en(o3, n2, r);
-    return { r: a3(s4) * 255, g: a3(c2) * 255, b: a3(e) * 255, alpha: t3 };
-};
-var un = ({ l: o3, a: n2, b: r, alpha: t3 }) => {
-    if (n2 === 0 && r === 0) {
-        const K = o3 ** 3,
-            k = a3(t(K, 0, 1)) * 255;
-        return $({ r: k, g: k, b: k, alpha: t3 });
+    if (o === 0)
+      return NaN;
+  } else if (f === 0)
+    return NaN;
+  if (r < n && (e.charCodeAt(r) | 32) === 101) {
+    let o = r + 1;
+    o < n && (e.charCodeAt(o) === 43 || e.charCodeAt(o) === 45) && o++;
+    let p = o;
+    for (;o < n; ) {
+      let b = e.charCodeAt(o) - 48;
+      if (b < 0 || b > 9)
+        break;
+      o++;
     }
-    const s4 = o3 + 0.3963377774 * n2 + 0.2158037573 * r,
-        c2 = o3 - 0.1055613458 * n2 - 0.0638541728 * r,
-        e = o3 - 0.0894841775 * n2 - 1.291485548 * r,
-        _ = s4 ** 3,
-        l = c2 ** 3,
-        b$1 = e ** 3,
-        p3 = 4.0767416613 * _ - 3.3077115904 * l + 0.2309699287 * b$1,
-        E = -1.2684380041 * _ + 2.6097574007 * l - 0.3413193963 * b$1,
-        F = -0.0041960865 * _ - 0.7034186145 * l + 1.7076147009 * b$1;
-    return $({ r: a3(t(p3, 0, 1)) * 255, g: a3(t(E, 0, 1)) * 255, b: a3(t(F, 0, 1)) * 255, alpha: t3 });
+    if (o > p)
+      return d = o, Number(e.slice(c, o));
+  }
+  return d = r, a > 15 ? Number(e.slice(c, r)) : l * (u / s);
 };
-var en = (o3, n2, r) => {
-    if (n2 === 0 && r === 0) {
-        const b2 = o3 ** 3;
-        return [b2, b2, b2];
+var x = (e, r, n) => {
+  let t = R(e, r, n);
+  if (t !== t)
+    return NaN;
+  if (r = d, m = false, r < n && e.charCodeAt(r) === 37) {
+    if (g)
+      return NaN;
+    m = true, r++;
+  }
+  return d = r, t;
+};
+var G = () => d;
+var J = () => m;
+var D = () => g;
+var h = [0, 0, 0, 1, 1];
+var N = 0;
+var q = () => N;
+var j = (e, r, n, t = 3) => {
+  let c = e.length, l = i(e, 0, c);
+  for (let a = 0;a < r.length; a++) {
+    let s = r.charCodeAt(a), f = e.charCodeAt(l);
+    if (s === 40) {
+      if (f !== 40)
+        return false;
+      l = i(e, l + 1, c);
+    } else if (s === 32) {
+      let o = i(e, l, c);
+      if (o === l)
+        return false;
+      l = o;
+    } else if (f === s || s >= 97 && (f | 32) === s)
+      l++;
+    else
+      return false;
+  }
+  N = 0;
+  for (let a = 0;a < t; a++) {
+    if (a > 0) {
+      let f = i(e, l, c);
+      if (f === l)
+        return false;
+      l = f;
     }
-    const t3 = o3 + I * n2 + S * r,
-        s4 = o3 + O * n2 + B * r,
-        c2 = o3 + h2 * n2 + x4 * r,
-        e = t3 ** 3,
-        _ = s4 ** 3,
-        l = c2 ** 3;
-    return [A * e + C * _ + w * l, T * e + y2 * _ + G * l, d * e + N3 * _ + $2 * l];
+    let s = x(e, l, c);
+    if (s !== s)
+      return false;
+    if (l = d, m) {
+      if (a === n)
+        return false;
+      N |= 1 << a;
+    } else if (a === n) {
+      let f = l;
+      for (;f < c && (e.charCodeAt(f) | 32) >= 97 && (e.charCodeAt(f) | 32) <= 122; )
+        f++;
+      if (f > l) {
+        if (g)
+          return false;
+        let o = w[e.slice(l, f).toLowerCase()];
+        if (typeof o != "number")
+          return false;
+        s *= o, l = f;
+      }
+    }
+    h[a] = s;
+  }
+  let u = i(e, l, c);
+  if (h[t] = 1, e.charCodeAt(u) === 47) {
+    u = i(e, u + 1, c);
+    let a = x(e, u, c);
+    if (a !== a)
+      return false;
+    h[t] = m ? a / 100 : a, u = i(e, d, c);
+  }
+  return e.charCodeAt(u) === 41 && i(e, u + 1, c) === c;
 };
-var pn = (o3) => {
-    if (
-        !p(o3) ||
-        o3.colorSpace === 'lab' ||
-        !a(o3, ['l', 'a', 'b']) ||
-        'r' in o3 ||
-        'x' in o3 ||
-        'c' in o3 ||
-        'h' in o3
-    )
-        return null;
-    const { l: n2, a: r, b: t3, alpha: s4 = 1 } = o3;
-    return !i(n2) || !i(r) || !i(t3) || !i(s4) || c(n2) > 1
-        ? null
-        : j({ l: c(n2), a: c(r), b: c(t3), alpha: t(c(s4), 0, 1) });
+var K = (e, r) => {
+  if (typeof e != "string" || !j(e, r, -1))
+    return false;
+  for (let t = 0;t < 3; t++)
+    N & 1 << t && (h[t] /= 100);
+  let n = h[3];
+  return h[3] = n > 0 ? n < 1 ? n : 1 : 0, true;
 };
-var _n = new RegExp(
-    `^oklab\\(\\s*(?<l>${N})(?<lp>%?)\\s+(?<a>${N})(?<ap>%?)\\s+(?<b>${N})(?<bp>%?)\\s*(?:/\\s*(?<al>${N})(?<alp>%?)\\s*)?\\)$`,
-    'i'
-);
-var vn = (o3) => {
-    if (typeof o3 !== 'string') return null;
-    const n2 = _n.exec(o3.trim())?.groups;
-    if (!n2) return null;
-    const r = n2.lp ? x(n2.l) / 100 : x(n2.l),
-        t3 = n2.ap ? x(n2.a) * 0.004 : x(n2.a),
-        s4 = n2.bp ? x(n2.b) * 0.004 : x(n2.b),
-        c2 = n2.al === undefined ? 1 : x(n2.al) / (n2.alp ? 100 : 1);
-    return j({ l: r, a: t3, b: s4, alpha: t(c2, 0, 1) });
+var Q = (e, r) => {
+  let n = e.length, t = i(e, 0, n);
+  if ((e.charCodeAt(t) | 32) !== 104 || (e.charCodeAt(t + 1) | 32) !== 115 || (e.charCodeAt(t + 2) | 32) !== r || (t += 3, (e.charCodeAt(t) | 32) === 97 && t++, e.charCodeAt(t) !== 40))
+    return false;
+  t = i(e, t + 1, n);
+  let c = x(e, t, n);
+  if (c !== c || m)
+    return false;
+  let l = g;
+  t = d;
+  let u = t;
+  for (;u < n && (e.charCodeAt(u) | 32) >= 97 && (e.charCodeAt(u) | 32) <= 122; )
+    u++;
+  if (u > t) {
+    if (l)
+      return false;
+    let C = w[e.slice(t, u).toLowerCase()];
+    if (typeof C != "number")
+      return false;
+    c *= C, t = u;
+  }
+  let a = i(e, t, n), s = e.charCodeAt(a) === 44;
+  if (s) {
+    if (l)
+      return false;
+    a = i(e, a + 1, n);
+  } else if (a === t)
+    return false;
+  let f = x(e, a, n);
+  if (f !== f || s && (!m || g))
+    return false;
+  a = d;
+  let o = i(e, a, n);
+  if (s) {
+    if (e.charCodeAt(o) !== 44)
+      return false;
+    o = i(e, o + 1, n);
+  } else if (o === a)
+    return false;
+  let p = x(e, o, n);
+  if (p !== p || s && (!m || g))
+    return false;
+  o = d;
+  let b = i(e, o, n), k = 1;
+  if (e.charCodeAt(b) === (s ? 44 : 47)) {
+    b = i(e, b + 1, n);
+    let C = x(e, b, n);
+    if (C !== C || s && g)
+      return false;
+    k = m ? C / 100 : C, b = i(e, d, n);
+  }
+  return e.charCodeAt(b) !== 41 || i(e, b + 1, n) !== n ? false : (h[0] = c, h[1] = f, h[2] = p, h[3] = k, true);
 };
 
-// node_modules/@colordx/core/dist/chunk-F4W4HJCD.mjs
-var L = 96.4295675298354;
-var O2 = 100;
-var w2 = 82.51046025104603;
-var A2 = 0.032409699419045215;
-var B2 = -0.015373831775700935;
-var G2 = -0.004986107602930032;
-var I2 = -0.009692436362808799;
-var P2 = 0.018759675015077207;
-var U2 = 0.0004155505740717561;
-var F = 0.000556300796969936;
-var H2 = -0.002039769588889766;
-var K = 0.010569715142428786;
-var xo = 0.955473421488075;
-var go = -0.02309845494876471;
-var mo = 0.06325924320057072;
-var Do = -0.0283697093338637;
-var zo = 1.0099953980813041;
-var io = 0.021041441191917323;
-var Xo = 0.012314014864481998;
-var ho = -0.020507649298898964;
-var Co = 1.330365926242124;
-var Uo = (n2, o3, t3) => [A2 * n2 + B2 * o3 + G2 * t3, I2 * n2 + P2 * o3 + U2 * t3, F * n2 + H2 * o3 + K * t3];
-var M = (n2, o3, t3) => {
-    const s4 = xo * n2 + go * o3 + mo * t3,
-        r = Do * n2 + zo * o3 + io * t3,
-        l = Xo * n2 + ho * o3 + Co * t3;
-    return [A2 * s4 + B2 * r + G2 * l, I2 * s4 + P2 * r + U2 * l, F * s4 + H2 * r + K * l];
-};
-var _Fo = new RegExp(
-    `^color\\(\\s*xyz-d65\\s+(?<x>${N})(?<xp>%?)\\s+(?<y>${N})(?<yp>%?)\\s+(?<z>${N})(?<zp>%?)\\s*(?:/\\s*(?<al>${N})(?<alp>%?)\\s*)?\\)$`,
-    'i'
-);
-var _Ho = new RegExp(
-    `^color\\(\\s*xyz-d50\\s+(?<x>${N})(?<xp>%?)\\s+(?<y>${N})(?<yp>%?)\\s+(?<z>${N})(?<zp>%?)\\s*(?:/\\s*(?<al>${N})(?<alp>%?)\\s*)?\\)$`,
-    'i'
-);
-var _Ko = (0.3127 / 0.329) * 100;
-var _Vo = ((1 - 0.3127 - 0.329) / 0.329) * 100;
-var S2 = 216 / 24389;
-var z2 = 24389 / 27;
-var Lo = (n2, o3, t3) => {
-    const s4 = (n2 + 16) / 116,
-        r = o3 / 500 + s4,
-        l = s4 - t3 / 200;
-    return [
-        (r ** 3 > S2 ? r ** 3 : (116 * r - 16) / z2) * L,
-        (n2 > 8 ? s4 ** 3 : n2 / z2) * O2,
-        (l ** 3 > S2 ? l ** 3 : (116 * l - 16) / z2) * w2
-    ];
-};
-var Qo = ({ l: n2, a: o3, b: t3, alpha: s4 }) => {
-    const [r, l, a4] = Lo(n2, o3, t3);
-    return { x: r, y: l, z: a4, alpha: s4 };
-};
-var _on2 = new RegExp(
-    `^lab\\(\\s*(?<l>${N})(?<lp>%?)\\s+(?<a>${N})(?<ap>%?)\\s+(?<b>${N})(?<bp>%?)\\s*(?:/\\s*(?<al>${N})(?<alp>%?)\\s*)?\\)$`,
-    'i'
-);
-
-// node_modules/@colordx/core/dist/chunk-3LS3HCHH.mjs
-var Fr = 1.2249401762805598;
-var vr = -0.22494017628055996;
-var Br = -0.04205695470968816;
-var Er = 1.042056954709688;
-var $r = -0.019637554590334432;
-var Dr = -0.07863604555063189;
-var Or = 1.0982736001409663;
-var z3 = (e, r, n2) => [Fr * e + vr * r, Br * e + Er * r, $r * e + Dr * r + Or * n2];
-var _jr = new RegExp(
-    `^color\\(\\s*display-p3\\s+(?<r>${N})(?<rp>%?)\\s+(?<g>${N})(?<gp>%?)\\s+(?<b>${N})(?<bp>%?)\\s*(?:/\\s*(?<al>${N})(?<alp>%?)\\s*)?\\)$`,
-    'i'
-);
-var Xr = 1.6604910021084345;
-var Ur = -0.5876411387885495;
-var Kr = -0.07284986331988488;
-var qr = -0.12455047452159074;
-var Hr = 1.1328998971259603;
-var Vr = -0.008349422604369477;
-var Yr = -0.018150763354905303;
-var Zr = -0.10057889800800739;
-var Jr = 1.1187296613629127;
-var F2 = (e, r, n2) => [Xr * e + Ur * r + Kr * n2, qr * e + Hr * r + Vr * n2, Yr * e + Zr * r + Jr * n2];
-var _Qr = new RegExp(
-    `^color\\(\\s*rec2020\\s+(?<r>${N})(?<rp>%?)\\s+(?<g>${N})(?<gp>%?)\\s+(?<b>${N})(?<bp>%?)\\s*(?:/\\s*(?<al>${N})(?<alp>%?)\\s*)?\\)$`,
-    'i'
-);
-var Wr =
-    /^oklch\(\s*([+-]?\d*\.?\d+)(%?)\s+([+-]?\d*\.?\d+)(%?)\s+([+-]?\d*\.?\d+)(deg|rad|grad|turn)?\s*(?:\/\s*([+-]?\d*\.?\d+)(%)?\s*)?\)$/i;
-var rn2 =
-    /^oklab\(\s*([+-]?\d*\.?\d+)(%?)\s+([+-]?\d*\.?\d+)(%?)\s+([+-]?\d*\.?\d+)(%?)\s*(?:\/\s*([+-]?\d*\.?\d+)(%)?\s*)?\)$/i;
-var nn2 =
-    /^lab\(\s*([+-]?\d*\.?\d+)(%?)\s+([+-]?\d*\.?\d+)(%?)\s+([+-]?\d*\.?\d+)(%?)\s*(?:\/\s*([+-]?\d*\.?\d+)(%)?\s*)?\)$/i;
-var en2 =
-    /^lch\(\s*([+-]?\d*\.?\d+)(%?)\s+([+-]?\d*\.?\d+)(%?)\s+([+-]?\d*\.?\d+)(deg|rad|grad|turn)?\s*(?:\/\s*([+-]?\d*\.?\d+)(%)?\s*)?\)$/i;
-var on3 =
-    /^color\(\s*display-p3\s+([+-]?\d*\.?\d+)(%?)\s+([+-]?\d*\.?\d+)(%?)\s+([+-]?\d*\.?\d+)(%?)\s*(?:\/\s*([+-]?\d*\.?\d+)(%)?\s*)?\)$/i;
-var bn =
-    /^color\(\s*rec2020\s+([+-]?\d*\.?\d+)(%?)\s+([+-]?\d*\.?\d+)(%?)\s+([+-]?\d*\.?\d+)(%?)\s*(?:\/\s*([+-]?\d*\.?\d+)(%)?\s*)?\)$/i;
-var tn2 =
-    /^color\(\s*xyz-d50\s+([+-]?\d*\.?\d+)%?\s+([+-]?\d*\.?\d+)%?\s+([+-]?\d*\.?\d+)%?\s*(?:\/\s*([+-]?\d*\.?\d+)(%)?\s*)?\)$/i;
-var an =
-    /^color\(\s*xyz-d65\s+([+-]?\d*\.?\d+)%?\s+([+-]?\d*\.?\d+)%?\s+([+-]?\d*\.?\d+)%?\s*(?:\/\s*([+-]?\d*\.?\d+)(%)?\s*)?\)$/i;
-var A3 = (e, r, n2) => {
-    const { x: o3, y: b3, z: t3 } = Qo({ l: e, a: r, b: n2, alpha: 1, colorSpace: 'lab' }),
-        [u2, s4, l] = M(o3, b3, t3);
-    return cn(u2, s4, l);
-};
-var Tr = (e, r, n2) => {
-    const [o3, b3, t3] = z3(s3(e), s3(r), s3(n2));
-    return cn(o3, b3, t3);
-};
-var Cr = (e, r, n2) => {
-    const [o3, b3, t3] = F2(b(e), b(r), b(n2));
-    return cn(o3, b3, t3);
-};
-var Lr = (e, r, n2) => {
-    const [o3, b3, t3] = M(e, r, n2);
-    return cn(o3, b3, t3);
-};
-var Nr = (e, r, n2) => {
-    const [o3, b3, t3] = Uo(e, r, n2);
-    return cn(o3, b3, t3);
-};
-var G3 = (e) => {
-    if (typeof e === 'object' && e !== null) {
-        const r = e;
-        if ('l' in r && 'a' in r && 'b' in r && r.colorSpace !== 'lab' && !('c' in r) && !('r' in r)) {
-            const n2 = e;
-            if (
-                typeof n2.l === 'number' &&
-                typeof n2.a === 'number' &&
-                typeof n2.b === 'number' &&
-                typeof n2.alpha === 'number'
-            )
-                return { l: n2.l, a: n2.a, b: n2.b, alpha: n2.alpha };
-        }
-        if ('l' in r && 'c' in r && 'h' in r && r.colorSpace !== 'lch' && !('a' in r) && !('r' in r)) {
-            const n2 = e;
-            if (typeof n2.l === 'number' && typeof n2.c === 'number' && typeof n2.h === 'number') {
-                const o3 = (n2.h * Math.PI) / 180;
-                return { l: n2.l, a: n2.c * Math.cos(o3), b: n2.c * Math.sin(o3), alpha: n2.alpha };
-            }
-        }
-        if (r.colorSpace === 'lab') {
-            const n2 = e;
-            if (typeof n2.l !== 'number' || typeof n2.a !== 'number' || typeof n2.b !== 'number') return null;
-            const [o3, b3, t3] = A3(n2.l, n2.a, n2.b);
-            return { l: o3, a: b3, b: t3, alpha: typeof n2.alpha === 'number' ? n2.alpha : 1 };
-        }
-        if (r.colorSpace === 'lch') {
-            const n2 = e;
-            if (typeof n2.l !== 'number' || typeof n2.c !== 'number' || typeof n2.h !== 'number') return null;
-            const o3 = (n2.h * Math.PI) / 180,
-                [b3, t3, u2] = A3(n2.l, n2.c * Math.cos(o3), n2.c * Math.sin(o3));
-            return { l: b3, a: t3, b: u2, alpha: typeof n2.alpha === 'number' ? n2.alpha : 1 };
-        }
-        if (r.colorSpace === 'display-p3') {
-            const n2 = e;
-            if (typeof n2.r !== 'number' || typeof n2.g !== 'number' || typeof n2.b !== 'number') return null;
-            const [o3, b3, t3] = Tr(n2.r, n2.g, n2.b);
-            return { l: o3, a: b3, b: t3, alpha: typeof n2.alpha === 'number' ? n2.alpha : 1 };
-        }
-        if (r.colorSpace === 'rec2020') {
-            const n2 = e;
-            if (typeof n2.r !== 'number' || typeof n2.g !== 'number' || typeof n2.b !== 'number') return null;
-            const [o3, b3, t3] = Cr(n2.r, n2.g, n2.b);
-            return { l: o3, a: b3, b: t3, alpha: typeof n2.alpha === 'number' ? n2.alpha : 1 };
-        }
-        if (r.colorSpace === 'xyz-d65') {
-            const n2 = e;
-            if (typeof n2.x !== 'number' || typeof n2.y !== 'number' || typeof n2.z !== 'number') return null;
-            const [o3, b3, t3] = Nr(n2.x, n2.y, n2.z);
-            return { l: o3, a: b3, b: t3, alpha: typeof n2.alpha === 'number' ? n2.alpha : 1 };
-        }
-        if ('x' in r && 'y' in r && 'z' in r) {
-            const n2 = e;
-            if (typeof n2.x !== 'number' || typeof n2.y !== 'number' || typeof n2.z !== 'number') return null;
-            const [o3, b3, t3] = Lr(n2.x, n2.y, n2.z);
-            return { l: o3, a: b3, b: t3, alpha: typeof n2.alpha === 'number' ? n2.alpha : 1 };
-        }
-        return null;
+// node_modules/@colordx/core/dist/chunk-W3SRQPCR.mjs
+var T2 = (o) => ({ h: _(o.h), s: E(o.s, 0, 100), l: E(o.l, 0, 100), alpha: E(M(o.alpha, 3), 0, 1) });
+var f = { h: 0, s: 0, l: 0, alpha: 0 };
+var A2 = ({ r: o, g: t, b: r, alpha: e }) => {
+  let n = o / 255, s = t / 255, l = r / 255, a$1 = Math.max(n, s, l), m = Math.min(n, s, l);
+  (a$1 > 1 || m < 0) && (n = E(n, 0, 1), s = E(s, 0, 1), l = E(l, 0, 1), a$1 = Math.max(n, s, l), m = Math.min(n, s, l));
+  let h = (a$1 + m) / 2, u = a$1 - m, x = 0, g = 0;
+  if (u > 0.000001)
+    switch (g = h > 0.5 ? u / (2 - a$1 - m) : u / (a$1 + m), a$1) {
+      case n:
+        x = ((s - l) / u + (s < l ? 6 : 0)) / 6;
+        break;
+      case s:
+        x = ((l - n) / u + 2) / 6;
+        break;
+      case l:
+        x = ((n - s) / u + 4) / 6;
+        break;
     }
-    if (typeof e === 'string') {
-        let r = Wr.exec(e);
-        if (r) {
-            const n2 = r[2] ? Number(r[1]) / 100 : Number(r[1]),
-                o3 = r[4] ? Number(r[3]) * 0.004 : Number(r[3]),
-                b3 = r[6]?.toLowerCase() ?? 'deg',
-                u2 = (Number(r[5]) * (m[b3] ?? 1) * Math.PI) / 180,
-                s4 = r[7] === undefined ? 1 : Number(r[7]) / (r[8] ? 100 : 1);
-            return { l: n2, a: o3 * Math.cos(u2), b: o3 * Math.sin(u2), alpha: s4 };
-        }
-        if (((r = rn2.exec(e)), r)) {
-            const n2 = r[2] ? Number(r[1]) / 100 : Number(r[1]),
-                o3 = r[4] ? Number(r[3]) * 0.004 : Number(r[3]),
-                b3 = r[6] ? Number(r[5]) * 0.004 : Number(r[5]),
-                t3 = r[7] === undefined ? 1 : Number(r[7]) / (r[8] ? 100 : 1);
-            return { l: n2, a: o3, b: b3, alpha: t3 };
-        }
-        if (((r = nn2.exec(e)), r)) {
-            const n2 = Number(r[1]),
-                o3 = r[4] ? Number(r[3]) * 1.25 : Number(r[3]),
-                b3 = r[6] ? Number(r[5]) * 1.25 : Number(r[5]),
-                t3 = r[7] === undefined ? 1 : Number(r[7]) / (r[8] ? 100 : 1),
-                [u2, s4, l] = A3(n2, o3, b3);
-            return { l: u2, a: s4, b: l, alpha: t3 };
-        }
-        if (((r = en2.exec(e)), r)) {
-            const n2 = Number(r[1]),
-                o3 = r[4] ? Number(r[3]) * 1.5 : Number(r[3]),
-                b3 = r[6]?.toLowerCase() ?? 'deg',
-                u2 = (Number(r[5]) * (m[b3] ?? 1) * Math.PI) / 180,
-                s4 = r[7] === undefined ? 1 : Number(r[7]) / (r[8] ? 100 : 1),
-                [l, x5, T2] = A3(n2, o3 * Math.cos(u2), o3 * Math.sin(u2));
-            return { l, a: x5, b: T2, alpha: s4 };
-        }
-        if (((r = on3.exec(e)), r)) {
-            const n2 = r[2] ? Number(r[1]) / 100 : Number(r[1]),
-                o3 = r[4] ? Number(r[3]) / 100 : Number(r[3]),
-                b3 = r[6] ? Number(r[5]) / 100 : Number(r[5]),
-                t3 = r[7] === undefined ? 1 : Number(r[7]) / (r[8] ? 100 : 1),
-                [u2, s4, l] = Tr(n2, o3, b3);
-            return { l: u2, a: s4, b: l, alpha: t3 };
-        }
-        if (((r = bn.exec(e)), r)) {
-            const n2 = r[2] ? Number(r[1]) / 100 : Number(r[1]),
-                o3 = r[4] ? Number(r[3]) / 100 : Number(r[3]),
-                b3 = r[6] ? Number(r[5]) / 100 : Number(r[5]),
-                t3 = r[7] === undefined ? 1 : Number(r[7]) / (r[8] ? 100 : 1),
-                [u2, s4, l] = Cr(n2, o3, b3);
-            return { l: u2, a: s4, b: l, alpha: t3 };
-        }
-        if (((r = tn2.exec(e)), r)) {
-            const n2 = Number(r[1]),
-                o3 = Number(r[2]),
-                b3 = Number(r[3]),
-                t3 = r[4] === undefined ? 1 : Number(r[4]) / (r[5] ? 100 : 1),
-                [u2, s4, l] = Lr(n2, o3, b3);
-            return { l: u2, a: s4, b: l, alpha: t3 };
-        }
-        if (((r = an.exec(e)), r)) {
-            const n2 = Number(r[1]),
-                o3 = Number(r[2]),
-                b3 = Number(r[3]),
-                t3 = r[4] === undefined ? 1 : Number(r[4]) / (r[5] ? 100 : 1),
-                [u2, s4, l] = Nr(n2, o3, b3);
-            return { l: u2, a: s4, b: l, alpha: t3 };
-        }
-        return null;
-    }
+  let H = x * 360;
+  return f.h = H >= 0 && H < 360 ? H : (H % 360 + 360) % 360, f.s = E(g * 100, 0, 100), f.l = E(h * 100, 0, 100), f.alpha = E(M(e, 3), 0, 1), f;
+};
+var b = (o, t, r, e) => {
+  let n = (o + t / 30) % 12, s = n - 3 < 9 - n ? n - 3 : 9 - n;
+  return r - e * (s > 1 ? 1 : s < -1 ? -1 : s);
+};
+var w2 = ({ h: o, s: t, l: r, alpha: e }) => {
+  let n = t * (r < 100 - r ? r : 100 - r) / 100, s = _(o);
+  return { r: b(0, s, r, n) * 255 / 100, g: b(8, s, r, n) * 255 / 100, b: b(4, s, r, n) * 255 / 100, alpha: e };
+};
+var j2 = (o) => {
+  if (T(o))
     return null;
+  let { h: t, s: r, l: e, alpha: n = z(o) } = o;
+  return typeof t != "number" || typeof r != "number" || typeof e != "number" || typeof n != "number" ? null : w2({ h: _(t === t ? t : 0), s: r > 100 ? 100 : r > 0 ? r : 0, l: e > 100 ? 100 : e > 0 ? e : 0, alpha: n > 1 ? 1 : n > 0 ? Math.round(n * 1000) / 1000 : 0 });
 };
-var _r = (e, r, n2) => e >= 0 && e <= 1 && r >= 0 && r <= 1 && n2 >= 0 && n2 <= 1;
-var kr = 0.02;
-var un2 = 0.0001;
-var Mr = (e, r) => {
-    const n2 = e[0] - r[0],
-        o3 = e[1] - r[1],
-        b3 = e[2] - r[2];
-    return Math.sqrt(n2 * n2 + o3 * o3 + b3 * b3);
-};
-var Ar = (e, r, n2, o3, b3) => {
-    if (e >= 1) return [1, 1, 1];
-    if (e <= 0) return [0, 0, 0];
-    const [t3, u2, s4] = o3(e, r, n2);
-    if (_r(t3, u2, s4)) return [t3, u2, s4];
-    const l = t(t3, 0, 1),
-        x5 = t(u2, 0, 1),
-        T2 = t(s4, 0, 1);
-    if (Mr(b3(l, x5, T2), [e, r, n2]) <= kr) return [l, x5, T2];
-    let E = Math.atan2(n2, r),
-        wr = Math.sqrt(r * r + n2 * n2),
-        N4 = 0,
-        I3 = wr,
-        $3 = true,
-        D2 = l,
-        O3 = x5,
-        j2 = T2;
-    for (; I3 - N4 > un2; ) {
-        const C2 = (N4 + I3) / 2,
-            X2 = C2 * Math.cos(E),
-            U3 = C2 * Math.sin(E),
-            [K2, q2, H3] = o3(e, X2, U3);
-        if ($3 && _r(K2, q2, H3)) {
-            N4 = C2;
-            continue;
-        }
-        const V2 = t(K2, 0, 1),
-            Y2 = t(q2, 0, 1),
-            Z2 = t(H3, 0, 1);
-        (D2 = V2), (O3 = Y2), (j2 = Z2), Mr(b3(V2, Y2, Z2), [e, X2, U3]) <= kr ? ((N4 = C2), ($3 = false)) : (I3 = C2);
-    }
-    return [D2, O3, j2];
-};
-var Dn = (e) => {
-    const r = G3(e);
-    return r === null ? null : { linear: Ar(r.l, r.a, r.b, en, cn), alpha: r.alpha };
-};
-var _f2 = Math.PI / 180;
+var _2 = (o) => !W(o) || !(("h" in o) && ("s" in o) && ("l" in o)) ? null : j2(o);
+var z2 = (o) => typeof o == "string" && Q(o, 108) ? w2(T2({ h: h[0], s: h[1], l: h[2], alpha: h[3] })) : null;
 
-// node_modules/@colordx/core/dist/index.mjs
-var X2 = (n2) => ({ h: u(n2.h), s: t(n2.s, 0, 100), l: t(n2.l, 0, 100), alpha: t(s(n2.alpha, 3), 0, 1) });
-var y3 = { h: 0, s: 0, l: 0, alpha: 0 };
-var O3 = ({ r: n2, g: r, b: o3, alpha: t3 }) => {
-    let e = n2 / 255,
-        l = r / 255,
-        s4 = o3 / 255,
-        a$1 = Math.max(e, l, s4),
-        c3 = Math.min(e, l, s4),
-        m2 = (a$1 + c3) / 2,
-        d2 = 0,
-        f3 = 0;
-    if (a$1 !== c3) {
-        const R = a$1 - c3;
-        switch (((f3 = m2 > 0.5 ? R / (2 - a$1 - c3) : R / (a$1 + c3)), a$1)) {
-            case e:
-                d2 = ((l - s4) / R + (l < s4 ? 6 : 0)) / 6;
-                break;
-            case l:
-                d2 = ((s4 - e) / R + 2) / 6;
-                break;
-            case s4:
-                d2 = ((e - l) / R + 4) / 6;
-                break;
-        }
-    }
-    const k = d2 * 360;
-    return (
-        (y3.h = k >= 0 && k < 360 ? k : ((k % 360) + 360) % 360),
-        (y3.s = t(f3 * 100, 0, 100)),
-        (y3.l = t(m2 * 100, 0, 100)),
-        (y3.alpha = t(s(t3, 3), 0, 1)),
-        y3
-    );
+// node_modules/@colordx/core/dist/chunk-DJMWJBT2.mjs
+var b2 = (r) => {
+  let e = Math.abs(r), n = e <= 0.04045 ? e / 12.92 : ((e + 0.055) / 1.055) ** 2.4;
+  return r < 0 ? -n : n;
 };
-var v = (n2, r, o3) => (
-    o3 < 0 && (o3 += 1),
-    o3 > 1 && (o3 -= 1),
-    o3 < 1 / 6 ? n2 + (r - n2) * 6 * o3 : o3 < 1 / 2 ? r : o3 < 2 / 3 ? n2 + (r - n2) * (2 / 3 - o3) * 6 : n2
-);
-var _ = ({ h: n2, s: r, l: o3, alpha: t3 }) => {
-    const e = r / 100,
-        l = o3 / 100,
-        s4 = l < 0.5 ? l * (1 + e) : l + e - l * e,
-        a4 = 2 * l - s4,
-        c3 = (((n2 % 360) + 360) % 360) / 360;
-    return { r: v(a4, s4, c3 + 1 / 3) * 255, g: v(a4, s4, c3) * 255, b: v(a4, s4, c3 - 1 / 3) * 255, alpha: t3 };
+var o = (r) => {
+  let e = Math.abs(r), n = e <= 0.0031308 ? 12.92 * e : 1.055 * e ** (1 / 2.4) - 0.055;
+  return r < 0 ? -n : n;
 };
-var V2 = (n2) => {
-    if (!p(n2) || !a(n2, ['h', 's', 'l'])) return null;
-    const { h: r, s: o3, l: t3, alpha: e = 1 } = n2;
-    return !i(r) || !i(o3) || !i(t3) || !i(e) ? null : _(X2({ h: c(r), s: c(o3), l: c(t3), alpha: c(e) }));
+var t = (r) => r >= -1e6 && r <= 1e6 ? r : r > 1e6 ? 1e6 : r < -1e6 ? -1e6 : 0;
+var m2 = (r, e, n, a) => ({ r: t(o(r) * 255), g: t(o(e) * 255), b: t(o(n) * 255), alpha: a });
+var s;
+var u = () => {
+  let r = new Float64Array(256);
+  for (let e = 0;e < 256; e++)
+    r[e] = b2(e / 255);
+  return r;
 };
-var Lr2 = new RegExp(
-    `^hsla?\\(\\s*(?<h>${N})(?<hu>deg|rad|grad|turn)?\\s*(?:,\\s*(?<s_c>${o})%\\s*,\\s*(?<l_c>${o})%(?:\\s*,\\s*(?<al_c>${o})(?<alp_c>%?)?\\s*)?|\\s+(?<s_s>${N})(?<sp_s>%?)\\s+(?<l_s>${N})(?<lp_s>%?)(?:\\s*/\\s*(?<al_s>${N})(?<alp_s>%?)?\\s*)?)\\)$`,
-    'i'
-);
-var J2 = (n2) => {
-    if (typeof n2 !== 'string') return null;
-    const r = Lr2.exec(n2.trim())?.groups;
-    if (!r) return null;
-    const o3 = r.s_c !== undefined;
-    if (o3 && /^none$/i.test(r.h)) return null;
-    const t3 = r.hu?.toLowerCase() ?? 'deg',
-        e = x(r.h) * (m[t3] ?? 1),
-        l$1 = x(r.s_c ?? r.s_s),
-        s4 = x(r.l_c ?? r.l_s),
-        a4 = r.al_c ?? r.al_s,
-        c3 = !!(r.alp_c ?? r.alp_s);
-    if (o3 && a4 !== undefined && /^none$/i.test(a4)) return null;
-    const m2 = a4 === undefined ? 1 : x(a4) / (c3 ? 100 : 1);
-    return _(X2({ h: e, s: l$1, l: s4, alpha: m2 }));
-};
-var Q2 = ({ l: n2, c: r, h: o3, alpha: t3 }) => ({
-    l: n2,
-    a: r * Math.cos((o3 * Math.PI) / 180),
-    b: r * Math.sin((o3 * Math.PI) / 180),
-    alpha: t3
-});
-var W2 = (n2) => {
-    const { l: r, a: o3, b: t3, alpha: e } = Mn(n2),
-        l = Math.sqrt(o3 * o3 + t3 * t3),
-        s4 = (Math.atan2(t3, o3) * 180) / Math.PI;
-    return { l: r, c: l, h: l < 0.000004 ? 0 : u(s4), alpha: e };
-};
-var M2 = (n2) => un(Q2(n2));
-var Y2 = (n2) => j(Q2(n2));
-var Z2 = (n2) => {
-    if (!p(n2) || n2.colorSpace === 'lch' || !a(n2, ['l', 'c', 'h'])) return null;
-    const { l: r, c: o3, h: t3, alpha: e = 1 } = n2;
-    return !i(r) || !i(o3) || !i(t3) || !i(e) || c(r) > 1
-        ? null
-        : Y2({ l: c(r), c: Math.max(0, c(o3)), h: u(c(t3)), alpha: t(c(e), 0, 1) });
-};
-var Ir = new RegExp(
-    `^oklch\\(\\s*(?<l>${N})(?<lp>%?)\\s+(?<c>${N})(?<cp>%?)\\s+(?<h>${N})(?<hu>deg|rad|grad|turn)?\\s*(?:/\\s*(?<al>${N})(?<alp>%?)\\s*)?\\)$`,
-    'i'
-);
-var rr = (n2) => {
-    if (typeof n2 !== 'string') return null;
-    const r = Ir.exec(n2.trim())?.groups;
-    if (!r) return null;
-    const o3 = r.lp ? x(r.l) / 100 : x(r.l),
-        t3 = Math.max(0, r.cp ? x(r.c) * 0.004 : x(r.c)),
-        e = r.hu?.toLowerCase() ?? 'deg',
-        l$1 = x(r.h) * (m[e] ?? 1),
-        s4 = r.al === undefined ? 1 : x(r.al) / (r.alp ? 100 : 1);
-    return Y2({ l: o3, c: t3, h: u(l$1), alpha: t(s4, 0, 1) });
-};
-var or = [
-    [p2, 'hex'],
-    [N2, 'rgb'],
-    [J2, 'hsl'],
-    [rr, 'oklch'],
-    [vn, 'oklab']
-];
-var tr = [
-    [x3, 'rgb'],
-    [V2, 'hsl'],
-    [pn, 'oklab'],
-    [Z2, 'oklch']
-];
-var nr = or.map(([n2]) => n2);
-var lr = tr.map(([n2]) => n2);
-var er = [...nr, ...lr];
-var P3 = [...er];
-var N4 = [];
-var sr = (n2) => {
-    if (n2 === 'transparent') return { r: 0, g: 0, b: 0, alpha: 0 };
-    const r = typeof n2 === 'string' ? nr : lr;
-    for (const o3 of r) {
-        const t3 = o3(n2);
-        if (t3) return t3;
-    }
-    for (let o3 = er.length; o3 < P3.length; o3++) {
-        const t3 = P3[o3](n2);
-        if (t3) return t3;
-    }
+var l = (r) => (r & 255) === r ? (s ??= u())[r] : b2(r / 255);
+
+// node_modules/@colordx/core/dist/chunk-SRXRBBJ3.mjs
+var q2 = (l) => ({ r: E(l.r, 0, 255), g: E(l.g, 0, 255), b: E(l.b, 0, 255), alpha: E(M(l.alpha, 3), 0, 1) });
+var v2 = (l) => {
+  if (T(l))
     return null;
+  let { r: n, g: r, b: o, alpha: e = z(l) } = l;
+  if (typeof n != "number" || typeof r != "number" || typeof o != "number" || typeof e != "number")
+    return null;
+  let C = e > 1 ? 1 : e > 0 ? Math.round(e * 1000) / 1000 : 0;
+  return { r: n > 255 ? 255 : n > 0 ? n : 0, g: r > 255 ? 255 : r > 0 ? r : 0, b: o > 255 ? 255 : o > 0 ? o : 0, alpha: C };
 };
-var ar = Symbol();
-var u2 = class n2 {
-    _rgb;
-    _valid;
-    constructor(r, o3) {
-        if (r === ar) (this._valid = true), (this._rgb = o3);
-        else if (r instanceof n2) {
-            (this._valid = r._valid), (this._rgb = r._rgb);
-            return;
-        } else {
-            const t3 = sr(r);
-            (this._valid = t3 !== null), (this._rgb = t3 ?? { r: 0, g: 0, b: 0, alpha: 1 });
-        }
-        this._rgb.alpha = t(s(this._rgb.alpha, 3), 0, 1);
-    }
-    static _make(r) {
-        return new n2(ar, r);
-    }
-    static _makeFromLinearSrgb(r, o3, t3, e) {
-        const l = a3(r) * 255,
-            s4 = a3(o3) * 255,
-            a4 = a3(t3) * 255;
-        return n2._make({
-            r: l >= 0 && l < 0.5 ? 0 : l > 254.5 && l <= 255 ? 255 : l,
-            g: s4 >= 0 && s4 < 0.5 ? 0 : s4 > 254.5 && s4 <= 255 ? 255 : s4,
-            b: a4 >= 0 && a4 < 0.5 ? 0 : a4 > 254.5 && a4 <= 255 ? 255 : a4,
-            alpha: e
-        });
-    }
-    isValid() {
-        return this._valid;
-    }
-    toRgb() {
-        const { r, g: o3, b: t3, alpha: e } = this._rgb;
-        return { r: t(s(r), 0, 255), g: t(s(o3), 0, 255), b: t(s(t3), 0, 255), alpha: e };
-    }
-    _rawRgb() {
-        return this._rgb;
-    }
-    toRgbString(r) {
-        const { r: o3, g: t3, b: e, alpha: l } = this._rgb,
-            s4 = t(s(o3), 0, 255),
-            a$1 = t(s(t3), 0, 255),
-            c3 = t(s(e), 0, 255);
-        return r?.legacy
-            ? l < 1
-                ? `rgba(${s4}, ${a$1}, ${c3}, ${l})`
-                : `rgb(${s4}, ${a$1}, ${c3})`
-            : l < 1
-              ? `rgb(${s4} ${a$1} ${c3} / ${l})`
-              : `rgb(${s4} ${a$1} ${c3})`;
-    }
-    toHex() {
-        return x2(this._rgb);
-    }
-    toHex8() {
-        return f(this._rgb);
-    }
-    toNumber() {
-        const { r, g: o3, b: t3 } = this._rgb;
-        return (t(s(r), 0, 255) << 16) | (t(s(o3), 0, 255) << 8) | t(s(t3), 0, 255);
-    }
-    toHsl(r = 2) {
-        const { h: o3, s: t3, l: e, alpha: l } = O3(this._rgb),
-            s4 = s(o3, r);
-        return { h: s4 >= 360 ? 0 : s4, s: s(t3, r), l: s(e, r), alpha: l };
-    }
-    toHslString(r = 2) {
-        const { h: o3, s: t3, l: e, alpha: l } = this.toHsl(r);
-        return l < 1 ? `hsl(${o3} ${t3}% ${e}% / ${l})` : `hsl(${o3} ${t3}% ${e}%)`;
-    }
-    toOklab(r = 5) {
-        const { l: o3, a: t3, b: e, alpha: l } = Mn(this._rgb);
-        return { l: s(o3, r), a: s(t3, r), b: s(e, r), alpha: l };
-    }
-    toOklabString(r = 5) {
-        const { l: o3, a: t3, b: e, alpha: l } = this.toOklab(r);
-        return l < 1 ? `oklab(${o3} ${t3} ${e} / ${l})` : `oklab(${o3} ${t3} ${e})`;
-    }
-    toOklch(r = 5) {
-        const { l: o3, c: t3, h: e, alpha: l } = W2(this._rgb);
-        return { l: s(o3, r), c: s(t3, r), h: s(e, r), alpha: l };
-    }
-    toOklchString(r = 5) {
-        const { l: o3, c: t3, h: e, alpha: l } = this.toOklch(r),
-            s4 = t3 === 0 ? 'none' : e;
-        return l < 1 ? `oklch(${o3} ${t3} ${s4} / ${l})` : `oklch(${o3} ${t3} ${s4})`;
-    }
-    brightness() {
-        const { r, g: o3, b: t3 } = this._rgb;
-        return s((r * 299 + o3 * 587 + t3 * 114) / 255000, 2);
-    }
-    isDark() {
-        return this.brightness() < 0.5;
-    }
-    isLight() {
-        return this.brightness() >= 0.5;
-    }
-    alpha(r) {
-        return r === undefined ? this._rgb.alpha : n2._make({ ...this._rgb, alpha: s(t(r, 0, 1), 3) });
-    }
-    hue(r) {
-        const { h: o3, s: t3, l: e, alpha: l } = O3(this._rgb);
-        if (r === undefined) {
-            const s4 = s(o3, 2);
-            return s4 >= 360 ? 0 : s4;
-        }
-        return n2._make(_({ h: r, s: t3, l: e, alpha: l }));
-    }
-    lightness(r) {
-        const o3 = this.toOklch();
-        return r === undefined ? o3.l : n2._make(M2({ ...o3, l: t(r, 0, 1) }));
-    }
-    chroma(r) {
-        const o3 = this.toOklch();
-        return r === undefined ? o3.c : n2._make(M2({ ...o3, c: t(r, 0, 0.4) }));
-    }
-    lighten(r = 0.1, o3) {
-        const { h: t3, s: e, l, alpha: s4 } = O3(this._rgb),
-            a$1 = o3?.relative ? l * (1 + r) : l + r * 100;
-        return n2._make(_({ h: t3, s: e, l: t(a$1, 0, 100), alpha: s4 }));
-    }
-    darken(r = 0.1, o3) {
-        return this.lighten(-r, o3);
-    }
-    saturate(r = 0.1, o3) {
-        const { h: t3, s: e, l, alpha: s4 } = O3(this._rgb),
-            a$1 = o3?.relative ? e * (1 + r) : e + r * 100;
-        return n2._make(_({ h: t3, s: t(a$1, 0, 100), l, alpha: s4 }));
-    }
-    desaturate(r = 0.1, o3) {
-        return this.saturate(-r, o3);
-    }
-    grayscale() {
-        return this.desaturate(1);
-    }
-    invert() {
-        const { r, g: o3, b: t3, alpha: e } = this._rgb;
-        return n2._make({ r: 255 - r, g: 255 - o3, b: 255 - t3, alpha: e });
-    }
-    rotate(r = 15) {
-        return this.hue(this.hue() + r);
-    }
-    isEqual(r) {
-        const o3 = new n2(r).toRgb(),
-            t3 = this.toRgb();
-        return t3.r === o3.r && t3.g === o3.g && t3.b === o3.b && t3.alpha === o3.alpha;
-    }
-    toString() {
-        return this.toHex();
-    }
-    clampSrgb() {
-        const { r, g: o3, b: t3, alpha: e } = this._rgb;
-        return r >= 0 && r <= 255 && o3 >= 0 && o3 <= 255 && t3 >= 0 && t3 <= 255
-            ? this
-            : n2._make({ r: t(r, 0, 255), g: t(o3, 0, 255), b: t(t3, 0, 255), alpha: e });
-    }
-    mapSrgb() {
-        const { r, g: o3, b: t3, alpha: e } = this._rgb;
-        if (r >= 0 && r <= 255 && o3 >= 0 && o3 <= 255 && t3 >= 0 && t3 <= 255) return this;
-        const [l, s4, a4] = cn(s3(r / 255), s3(o3 / 255), s3(t3 / 255)),
-            c3 = l > 1 - 0.0000001 ? 1 : l < 0.0000001 ? 0 : l,
-            m2 = Dn({ l: c3, a: s4, b: a4, alpha: e });
-        if (m2 === null) return this;
-        const [d2, f3, k] = m2.linear;
-        return n2._makeFromLinearSrgb(d2, f3, k, m2.alpha);
-    }
-    static toGamutSrgb;
+var F = (l) => !W(l) || !(("r" in l) && ("g" in l) && ("b" in l)) ? null : v2(l);
+var G2 = (l) => {
+  if (typeof l != "string")
+    return null;
+  let n = l, r$1 = n.length, o = i(n, 0, r$1);
+  if ((n.charCodeAt(o) | 32) !== 114 || (n.charCodeAt(o + 1) | 32) !== 103 || (n.charCodeAt(o + 2) | 32) !== 98 || (o += 3, (n.charCodeAt(o) | 32) === 97 && o++, n.charCodeAt(o) !== 40))
+    return null;
+  o = i(n, o + 1, r$1);
+  let e = x(n, o, r$1);
+  if (e !== e)
+    return null;
+  let C = J(), O = D();
+  o = G();
+  let u$1 = i(n, o, r$1), s$1 = n.charCodeAt(u$1) === 44;
+  if (s$1) {
+    if (O)
+      return null;
+    u$1 = i(n, u$1 + 1, r$1);
+  } else if (u$1 === o)
+    return null;
+  let m = x(n, u$1, r$1);
+  if (m !== m)
+    return null;
+  let A = J(), M = D();
+  u$1 = G();
+  let a = i(n, u$1, r$1);
+  if (s$1) {
+    if (n.charCodeAt(a) !== 44 || M)
+      return null;
+    a = i(n, a + 1, r$1);
+  } else if (a === u$1)
+    return null;
+  let d = x(n, a, r$1);
+  if (d !== d)
+    return null;
+  let w = J(), W = D();
+  if (a = G(), s$1 && (C !== A || A !== w || W))
+    return null;
+  let c = i(n, a, r$1), y = 1, x2 = n.charCodeAt(c);
+  if (s$1 && x2 === 44 || !s$1 && x2 === 47) {
+    c = i(n, c + 1, r$1);
+    let R = x(n, c, r$1);
+    if (R !== R || s$1 && D())
+      return null;
+    y = J() ? R / 100 : R, c = i(n, G(), r$1);
+  }
+  return n.charCodeAt(c) !== 41 || i(n, c + 1, r$1) !== r$1 ? null : q2({ r: C ? e / 100 * 255 : e, g: A ? m / 100 * 255 : m, b: w ? d / 100 * 255 : d, alpha: y });
 };
-var Ar2 = (n3) => new u2(n3);
-var Mr2 = (n3) => {
-    n3.forEach((r) => r(u2, P3, N4));
+var H2 = (l) => K(l, "color(srgb ") ? { r: t(h[0] * 255), g: t(h[1] * 255), b: t(h[2] * 255), alpha: h[3] } : null;
+
+// node_modules/@colordx/core/dist/chunk-NBPQNYY2.mjs
+var g2 = 0.41222146947076305;
+var O2 = 0.5363325372617348;
+var f2 = 0.05144599326750221;
+var B = 0.21190349581782522;
+var C = 0.6806995506452344;
+var h2 = 0.10739695353694056;
+var w3 = 0.08830245919005643;
+var A3 = 0.2817188391361215;
+var T3 = 0.6299787016738222;
+var y2 = 0.210454268309314;
+var G3 = 0.7936177747023054;
+var d2 = -0.0040720430116193;
+var j3 = 1.9779985324311684;
+var F2 = -2.42859224204858;
+var z3 = 0.450593709617411;
+var N2 = 0.0259040424655478;
+var P2 = 0.7827717124575296;
+var U = -0.8086757549230774;
+var q3 = 0.3963377773761749;
+var D2 = 0.2158037573099136;
+var E2 = -0.1055613458156586;
+var H3 = -0.0638541728258133;
+var J2 = -0.0894841775298119;
+var K2 = -1.2914855480194092;
+var Q2 = 4.076741636075957;
+var V = -3.307711539258061;
+var W2 = 0.23096990318210464;
+var X = -1.2684379732850313;
+var Y = 2.609757349287688;
+var Z = -0.3413193760026571;
+var $2 = -0.004196076138675536;
+var nn = -0.7034186179359361;
+var rn = 1.7076146940746113;
+var en = (n, r, o) => {
+  let t = Math.cbrt(g2 * n + O2 * r + f2 * o), e = Math.cbrt(B * n + C * r + h2 * o), s = Math.cbrt(w3 * n + A3 * r + T3 * o);
+  return [y2 * t + G3 * e + d2 * s, j3 * t + F2 * e + z3 * s, N2 * t + P2 * e + U * s];
 };
-u2.toGamutSrgb = (n3) => {
-    const r = Dn(n3);
-    if (r === null) return new u2(n3);
-    const [o3, t3, e] = r.linear;
-    return u2._makeFromLinearSrgb(o3, t3, e, r.alpha);
+var mn = ({ r: n, g: r, b: o, alpha: t }) => {
+  let [e, s, b] = en(l(n), l(r), l(o));
+  return { l: e, a: s, b, alpha: t };
 };
+var on = ({ l: n, a: r, b: o, alpha: t }) => {
+  let [e, s, b] = tn(n, r, o);
+  return m2(e, s, b, t);
+};
+var tn = (n, r, o) => {
+  if (r === 0 && o === 0) {
+    let M = n * n * n;
+    return [M, M, M];
+  }
+  let t = n + q3 * r + D2 * o, e = n + E2 * r + H3 * o, s = n + J2 * r + K2 * o, b = t * t * t, a = e * e * e, l = s * s * s;
+  return [Q2 * b + V * a + W2 * l, X * b + Y * a + Z * l, $2 * b + nn * a + rn * l];
+};
+var sn = (n) => {
+  if (!W(n) || T(n) || !(("l" in n) && ("a" in n) && ("b" in n)) || "r" in n || "x" in n || "c" in n || "h" in n)
+    return null;
+  let { l: r, a: o, b: t, alpha: e$1 = 1 } = n;
+  return !v(r) || !v(o) || !v(t) || !v(e$1) || P(r) > 1 + 0.000000001 ? null : { l: E(P(r), 0, 1), a: P(o), b: P(t), alpha: E(P(e$1), 0, 1) };
+};
+var kn = (n) => {
+  let r = sn(n);
+  return r && on(r);
+};
+var bn = (n) => {
+  if (typeof n != "string" || !j(n, "oklab(", -1))
+    return null;
+  let r = q();
+  return { l: E(r & 1 ? h[0] / 100 : h[0], 0, 1), a: r & 2 ? h[1] * 0.004 : h[1], b: r & 4 ? h[2] * 0.004 : h[2], alpha: E(h[3], 0, 1) };
+};
+var xn = (n) => {
+  let r = bn(n);
+  return r && on(r);
+};
+
+// node_modules/@colordx/core/dist/chunk-A3RX5ASQ.mjs
+var b3 = ({ l: o, c: l, h: n, alpha: r }) => ({ l: o, a: l * Math.cos(n * Math.PI / 180), b: l * Math.sin(n * Math.PI / 180), alpha: r });
+var M2 = 0.000004;
+var A4 = (o) => {
+  let { l, a: n, b: r, alpha: h } = mn(o), u = Math.sqrt(n * n + r * r), f = Math.atan2(r, n) * 180 / Math.PI;
+  return { l, c: u, h: u < M2 ? 0 : _(f), alpha: h };
+};
+var I2 = (o) => on(b3(o));
+var w4 = (o) => {
+  if (!W(o) || T(o) || !(("l" in o) && ("c" in o) && ("h" in o)) || "r" in o)
+    return null;
+  let { l, c: n, h: r, alpha: h = z(o) } = o;
+  return !v(l) || !v(n) || !v(r) || !v(h) || P(l) > 1 + 0.000000001 ? null : b3({ l: E(P(l), 0, 1), c: Math.max(0, P(n)), h: _(P(r)), alpha: E(P(h), 0, 1) });
+};
+var P3 = (o) => {
+  let l = w4(o);
+  return l && on(l);
+};
+var x2 = (o) => {
+  if (typeof o != "string" || !j(o, "oklch(", 2))
+    return null;
+  let l = q();
+  return b3({ l: E(l & 1 ? h[0] / 100 : h[0], 0, 1), c: Math.max(0, l & 2 ? h[1] * 0.004 : h[1]), h: _(h[2]), alpha: E(h[3], 0, 1) });
+};
+var d3 = (o) => {
+  let l = x2(o);
+  return l && on(l);
+};
+
+// node_modules/@colordx/core/dist/chunk-5XM4S7ZF.mjs
+var x3 = Array.from({ length: 256 }, (t, r) => r.toString(16).padStart(2, "0"));
+var c = (t) => x3[O(t)];
+var e = (t) => {
+  let r = t - 48;
+  if (r >= 0 && r <= 9)
+    return r;
+  let o = (t | 32) - 87;
+  return o >= 10 && o <= 15 ? o : -1;
+};
+var p = (t) => {
+  if (typeof t != "string")
+    return null;
+  let r = A(t.charCodeAt(0)) || A(t.charCodeAt(t.length - 1)) ? I(t) : t, o = r.length;
+  if (r.charCodeAt(0) !== 35 || o !== 4 && o !== 5 && o !== 7 && o !== 9)
+    return null;
+  let n = e(r.charCodeAt(1)), s = e(r.charCodeAt(2)), u = e(r.charCodeAt(3));
+  if (n < 0 || s < 0 || u < 0)
+    return null;
+  if (o === 4 || o === 5) {
+    let l = 255;
+    if (o === 5) {
+      let d = e(r.charCodeAt(4));
+      if (d < 0)
+        return null;
+      l = d | d << 4;
+    }
+    return { r: n | n << 4, g: s | s << 4, b: u | u << 4, alpha: l === 255 ? 1 : M(l / 255, 3) };
+  }
+  let g = e(r.charCodeAt(4)), i$1 = e(r.charCodeAt(5)), C = e(r.charCodeAt(6));
+  if (g < 0 || i$1 < 0 || C < 0)
+    return null;
+  let f = 1;
+  if (o === 9) {
+    let l = e(r.charCodeAt(7)), d = e(r.charCodeAt(8));
+    if (l < 0 || d < 0)
+      return null;
+    f = M((l << 4 | d) / 255, 3);
+  }
+  return { r: n << 4 | s, g: u << 4 | g, b: i$1 << 4 | C, alpha: f };
+};
+var y3 = ({ r: t, g: r, b: o, alpha: n }) => {
+  let s = "#" + c(t) + c(r) + c(o);
+  return n < 1 ? s + c(n * 255) : s;
+};
+var H4 = ({ r: t, g: r, b: o, alpha: n }) => "#" + c(t) + c(r) + c(o) + c(n * 255);
+
+// node_modules/@colordx/core/dist/chunk-4PTLZDVA.mjs
+var d4 = [[p, "hex"], [G2, "rgb"], [H2, "rgb"], [z2, "hsl"], [d3, "oklch"], [xn, "oklab"]];
+var k = [[F, "rgb"], [_2, "hsl"], [kn, "oklab"], [P3, "oklch"]];
+var C2 = [p, G2, H2, z2, d3, xn, F, _2, kn, P3];
+var x4 = [];
+var F3 = -1;
+var h3 = [];
+var y4 = [];
+var S2 = () => {
+  h3 = [], y4 = [];
+  for (let r = d4.length + k.length;r < C2.length; r++) {
+    let o = C2[r], e = o.inputKind;
+    e !== "object" && h3.push(o), e !== "string" && y4.push(o);
+  }
+  F3 = C2.length;
+};
+var O3 = (r, o) => {
+  F3 !== C2.length && S2();
+  let e = o ? h3 : y4;
+  for (let s = 0;s < e.length; s++) {
+    let l = e[s](r);
+    if (l)
+      return l;
+  }
+  return null;
+};
+var u2 = (r) => I(r).toLowerCase() === "transparent";
+var H5 = (r) => u2(r) ? { r: 0, g: 0, b: 0, alpha: 0 } : null;
+var _3 = (r) => {
+  let o = r.charCodeAt(0), e$1 = o | 32, s = null;
+  if (e$1 === 35)
+    s = p(r);
+  else if (e$1 === 114)
+    s = G2(r);
+  else if (e$1 === 99)
+    s = H2(r);
+  else if (e$1 === 104)
+    s = z2(r);
+  else if (e$1 === 111)
+    s = (r.charCodeAt(3) | 32) === 99 ? d3(r) : xn(r);
+  else if (o === 32 || o === 9 || o === 10 || o === 13 || o === 12)
+    for (let [l] of d4) {
+      let P = l(r);
+      if (P)
+        return P;
+    }
+  return s ?? O3(r, true) ?? H5(r);
+};
+var B2 = (r) => {
+  let o = null;
+  return "r" in r ? o = v2(r) : ("l" in r) && ("c" in r ? o = P3(r) : ("h" in r) && ("s" in r) ? o = j2(r) : ("a" in r) && (o = kn(r))), o ?? O3(r, false);
+};
+var q4 = (r) => typeof r == "string" ? r === "transparent" ? { r: 0, g: 0, b: 0, alpha: 0 } : _3(r) : typeof r == "object" && r !== null && !Array.isArray(r) ? B2(r) : null;
+
+// node_modules/@colordx/core/dist/chunk-RIB2PU3F.mjs
+var D3 = ({ r, g: e, b: n, alpha: t }) => {
+  if (r >= 0 && r <= 255 && e >= 0 && e <= 255 && n >= 0 && n <= 255)
+    return null;
+  let [o, u, a] = en(l(r), l(e), l(n));
+  return { l: o, a: u, b: a, alpha: t };
+};
+var p2 = (r, e$1) => {
+  if (y(r))
+    return r.isValid() ? D3(r._rawRgb()) : undefined;
+  if (typeof r == "object" && r !== null) {
+    let t = w4(r) ?? sn(r);
+    if (t)
+      return t;
+  } else if (typeof r == "string") {
+    let t = x2(r) ?? bn(r);
+    if (t)
+      return t;
+  } else
+    return;
+  let n = e$1?.(r) ?? q4(r);
+  return n === null ? undefined : D3(n);
+};
+var V2 = (r, e, n) => r >= 0 && r <= 1 && e >= 0 && e <= 1 && n >= 0 && n <= 1;
+var O4 = 0.02;
+var J3 = 0.0001;
+var K3 = (r, e, n, t) => {
+  let o = r[0] - e, u = r[1] - n, a = r[2] - t;
+  return Math.sqrt(o * o + u * u + a * a);
+};
+var z4 = (r, e, n) => {
+  let { l: t, a: o, b: u, alpha: a } = r;
+  if (t > 1 - 0.0000001)
+    return { linear: [1, 1, 1], alpha: a, inGamut: false };
+  if (t < 0.0000001)
+    return { linear: [0, 0, 0], alpha: a, inGamut: false };
+  let [s, l, m] = e(t, o, u);
+  return V2(s, l, m) ? { linear: [s, l, m], alpha: a, inGamut: true } : { linear: X2(t, o, u, s, l, m, e, n), alpha: a, inGamut: false };
+};
+var X2 = (r, e, n, t, o, u, a$1, s) => {
+  let l = E(t, 0, 1), m = E(o, 0, 1), f = E(u, 0, 1);
+  if (K3(s(l, m, f), r, e, n) <= O4)
+    return [l, m, f];
+  let x = Math.atan2(n, e), k = Math.hypot(e, n);
+  if (!Number.isFinite(k))
+    return [l, m, f];
+  let C = 0, y = k, L = true, Q = Math.cos(x), W = Math.sin(x), M = l, v = m, A = f;
+  for (;y - C > J3; ) {
+    let c = (C + y) / 2, S = c * Q, P = c * W, [j, F, T] = a$1(r, S, P);
+    if (L && V2(j, F, T)) {
+      C = c;
+      continue;
+    }
+    let G = E(j, 0, 1), R = E(F, 0, 1), w = E(T, 0, 1);
+    M = G, v = R, A = w;
+    let E2 = K3(s(G, R, w), r, S, P);
+    if (E2 <= O4) {
+      if (O4 - E2 < J3)
+        return [G, R, w];
+      C = c, L = false;
+    } else
+      y = c;
+  }
+  return [M, v, A];
+};
+var tr = (r) => {
+  let e = p2(r);
+  return e == null ? null : z4(e, tn, en);
+};
+var ar = (r, e, n, t) => {
+  let o = p2(r, t);
+  return o == null ? null : z4(o, e, n);
+};
+
+// node_modules/@colordx/core/dist/chunk-XUAQ6BEQ.mjs
+var G4 = Symbol();
+var K4 = 0.4;
+var k2 = new Float64Array(3);
+var m3 = class n {
+  _rgb;
+  _valid;
+  constructor(r, t) {
+    if (r === G4)
+      this._valid = true, this._rgb = t;
+    else if (r instanceof n) {
+      this._valid = r._valid, this._rgb = r._rgb;
+      return;
+    } else {
+      let o = q4(r);
+      this._valid = o !== null, this._rgb = o ?? { r: 0, g: 0, b: 0, alpha: 1 };
+    }
+    this._rgb.alpha = $(this._rgb.alpha);
+  }
+  static _make(r) {
+    return new n(G4, r);
+  }
+  static _makeFromStoredRgb(r) {
+    return n._make(r);
+  }
+  static _makeFromLinearSrgb(r, t, o2, e, a = true) {
+    let l = o(r) * 255, h = o(t) * 255, s = o(o2) * 255;
+    return a ? n._make({ r: l >= 0 && l < 0.5 ? 0 : l > 254.5 && l <= 255 ? 255 : l, g: h >= 0 && h < 0.5 ? 0 : h > 254.5 && h <= 255 ? 255 : h, b: s >= 0 && s < 0.5 ? 0 : s > 254.5 && s <= 255 ? 255 : s, alpha: e }) : n._make({ r: l, g: h, b: s, alpha: e });
+  }
+  isValid() {
+    return this._valid;
+  }
+  toRgb(r) {
+    if (r === undefined) {
+      let { r: l, g: h, b: s, alpha: i } = this._rgb;
+      return { r: O(l), g: O(h), b: O(s), alpha: i };
+    }
+    let { r: t, g: o, b: e, alpha: a } = this._srgbRgb();
+    return { r: M(t, r), g: M(o, r), b: M(e, r), alpha: a };
+  }
+  _rawRgb() {
+    return this._rgb;
+  }
+  _srgbRgb() {
+    let r = this._rgb, { r: t, g: o, b: e } = r;
+    return t >= 0 && t <= 255 && o >= 0 && o <= 255 && e >= 0 && e <= 255 ? r : { r: E(t, 0, 255), g: E(o, 0, 255), b: E(e, 0, 255), alpha: r.alpha };
+  }
+  toRgbString(r) {
+    let { r: t, g: o, b: e, alpha: a } = this._rgb, l = O(t), h = O(o), s = O(e);
+    return r?.legacy ? a < 1 ? `rgba(${l}, ${h}, ${s}, ${a})` : `rgb(${l}, ${h}, ${s})` : a < 1 ? `rgb(${l} ${h} ${s} / ${a})` : `rgb(${l} ${h} ${s})`;
+  }
+  toHex() {
+    return y3(this._rgb);
+  }
+  toHex8() {
+    return H4(this._rgb);
+  }
+  toNumber() {
+    let { r, g: t, b: o } = this._rgb;
+    return O(r) << 16 | O(t) << 8 | O(o);
+  }
+  toNumber32() {
+    let { r, g: t, b: o, alpha: e } = this._rgb;
+    return (O(r) << 24 | O(t) << 16 | O(o) << 8 | O(e * 255)) >>> 0;
+  }
+  toHsl(r = 2) {
+    let { h: t, s: o, l: e, alpha: a } = A2(this._rgb), l = M(t, r);
+    return { h: l >= 360 ? 0 : l, s: M(o, r), l: M(e, r), alpha: a };
+  }
+  toHslString(r = 2) {
+    let { h: t, s: o, l: e, alpha: a } = this.toHsl(r);
+    return L(a < 1 ? `hsl(${t} ${o}% ${e}% / ${a})` : `hsl(${t} ${o}% ${e}%)`, r);
+  }
+  toOklab(r = 5) {
+    let { l: t, a: o, b: e, alpha: a } = mn(this._rgb);
+    return { l: M(t, r), a: M(o, r), b: M(e, r), alpha: a };
+  }
+  toOklabString(r = 5) {
+    let { l: t, a: o, b: e, alpha: a } = this.toOklab(r);
+    return L(a < 1 ? `oklab(${t} ${o} ${e} / ${a})` : `oklab(${t} ${o} ${e})`, r);
+  }
+  toOklch(r = 5) {
+    let { l: t, c: o, h: e, alpha: a } = A4(this._rgb), l = M(e, r);
+    return { l: M(t, r), c: M(o, r), h: l >= 360 ? 0 : l, alpha: a };
+  }
+  toOklchString(r = 5) {
+    let { l: t, c: o, h: e, alpha: a } = A4(this._rgb), l = M(e, r), h = o < M2 ? "none" : l >= 360 ? 0 : l, s = M(t, r), i = M(o, r);
+    return L(a < 1 ? `oklch(${s} ${i} ${h} / ${a})` : `oklch(${s} ${i} ${h})`, r);
+  }
+  brightness() {
+    let { r, g: t, b: o } = this._srgbRgb();
+    return M((r * 299 + t * 587 + o * 114) / 255000, 2);
+  }
+  isDark() {
+    return this.brightness() < 0.5;
+  }
+  isLight() {
+    return this.brightness() >= 0.5;
+  }
+  alpha(r) {
+    return r === undefined ? this._rgb.alpha : n._make({ ...this._rgb, alpha: M(E(r, 0, 1), 3) });
+  }
+  hue(r) {
+    let { h: t, s: o, l: e, alpha: a } = A2(this._rgb);
+    if (r === undefined) {
+      let l = M(t, 2);
+      return l >= 360 ? 0 : l;
+    }
+    return n._make(w2({ h: r, s: o, l: e, alpha: a }));
+  }
+  over(r) {
+    if (!this._valid)
+      throw H("over", this, true);
+    let t = new n(r);
+    if (!t._valid)
+      throw H("over", r);
+    let o = this._rgb;
+    if (o.alpha === 1)
+      return this;
+    let e = t._rgb, a = o.alpha + e.alpha * (1 - o.alpha);
+    if (a === 0)
+      return n._make({ r: 0, g: 0, b: 0, alpha: 0 });
+    let l = o.alpha / a;
+    return n._make({ r: o.r * l + e.r * (1 - l), g: o.g * l + e.g * (1 - l), b: o.b * l + e.b * (1 - l), alpha: a });
+  }
+  lightness(r) {
+    if (r === undefined)
+      return this.toOklch().l;
+    let { c: t, h: o, alpha: e } = A4(this._rgb);
+    return n._make(I2({ l: E(r, 0, 1), c: t, h: o, alpha: e }));
+  }
+  chroma(r) {
+    if (r === undefined)
+      return this.toOklch().c;
+    let { l: t, h: o, alpha: e } = A4(this._rgb);
+    return n._make(I2({ l: t, c: r > 0 ? r : 0, h: o, alpha: e }));
+  }
+  lighten(r = 0.1, t) {
+    if (t?.space === "oklch") {
+      let { l: s, c: i, h: d, alpha: u } = A4(this._rgb), p = t.relative ? s * (1 + r) : s + r;
+      return n._make(I2({ l: E(p, 0, 1), c: i, h: d, alpha: u }));
+    }
+    let { h: o, s: e, l: a$1, alpha: l } = A2(this._rgb), h$1 = t?.relative ? a$1 * (1 + r) : a$1 + r * 100;
+    return n._make(w2({ h: o, s: e, l: E(h$1, 0, 100), alpha: l }));
+  }
+  darken(r = 0.1, t) {
+    return this.lighten(-r, t);
+  }
+  saturate(r = 0.1, t) {
+    if (t?.space === "oklch") {
+      let { l: s, c: i, h: d, alpha: u } = A4(this._rgb), p = t.relative ? i * (1 + r) : i + r * K4;
+      return n._make(I2({ l: s, c: p > 0 ? p : 0, h: d, alpha: u }));
+    }
+    let { h: o, s: e, l: a$1, alpha: l } = A2(this._rgb), h$1 = t?.relative ? e * (1 + r) : e + r * 100;
+    return n._make(w2({ h: o, s: E(h$1, 0, 100), l: a$1, alpha: l }));
+  }
+  desaturate(r = 0.1, t) {
+    return this.saturate(-r, t);
+  }
+  grayscale(r) {
+    return r?.space === "oklch" ? this.chroma(0) : this.desaturate(1);
+  }
+  invert() {
+    let { r, g: t, b: o, alpha: e } = this._srgbRgb();
+    return n._make({ r: 255 - r, g: 255 - t, b: 255 - o, alpha: e });
+  }
+  rotate(r = 15, t) {
+    if (r % 360 === 0)
+      return this;
+    if (t?.space === "oklch") {
+      let { l: h, c: s, h: i, alpha: d } = A4(this._rgb);
+      return n._make(I2({ l: h, c: s, h: i + r, alpha: d }));
+    }
+    let { h: o, s: e, l: a, alpha: l } = A2(this._rgb);
+    return n._make(w2({ h: o + r, s: e, l: a, alpha: l }));
+  }
+  isEqual(r) {
+    let t = new n(r);
+    if (!this._valid || !t._valid)
+      return false;
+    let o = t.toRgb(), e = this.toRgb();
+    return e.r === o.r && e.g === o.g && e.b === o.b && e.alpha === o.alpha;
+  }
+  toString() {
+    return this.toHex();
+  }
+  clampSrgb() {
+    let { r, g: t, b: o, alpha: e } = this._rgb;
+    return r >= 0 && r <= 255 && t >= 0 && t <= 255 && o >= 0 && o <= 255 ? this : n._make({ r: E(r, 0, 255), g: E(t, 0, 255), b: E(o, 0, 255), alpha: e });
+  }
+  mapSrgb() {
+    return this._mapSrgb(true);
+  }
+  _mapSrgb(r) {
+    let t = tr(this);
+    if (t === null || t.inGamut)
+      return this;
+    let [o, e, a] = t.linear;
+    return n._makeFromLinearSrgb(o, e, a, t.alpha, r);
+  }
+  static toGamutSrgb;
+};
+var Z2 = (n) => new m3(n);
+var q5 = new WeakSet;
+var tr2 = (n) => {
+  n.forEach((r) => {
+    q5.has(r) || (q5.add(r), r(m3, C2, x4));
+  });
+};
+m3.toGamutSrgb = (n) => {
+  let r = tr(n);
+  if (r === null || r.inGamut)
+    return new m3(n);
+  let [t, o, e] = r.linear;
+  return m3._makeFromLinearSrgb(t, o, e, r.alpha);
+};
+// node_modules/@colordx/core/dist/chunk-LBSEIIO7.mjs
+var C3 = 0.8224619687143623;
+var _4 = 0.17753803128563772;
+var y5 = 0.03319419885096158;
+var d7 = 0.9668058011490382;
+var k4 = 0.017082630721120033;
+var x5 = 0.07239744066396347;
+var L2 = 0.9105199286149166;
+var w5 = 1.2249401762805598;
+var B3 = -0.22494017628055996;
+var h5 = -0.04205695470968816;
+var A5 = 1.042056954709688;
+var F4 = -0.019637554590334432;
+var I3 = -0.07863604555063189;
+var j5 = 1.0982736001409663;
+var f5 = (r, o, n) => [C3 * r + _4 * o, y5 * r + d7 * o, k4 * r + x5 * o + L2 * n];
+var v4 = (r, o, n) => [w5 * r + B3 * o, h5 * r + A5 * o, F4 * r + I3 * o + j5 * n];
+var M3 = (r, o, n) => f5(...tn(r, o, n));
 
 // node_modules/@colordx/core/dist/plugins/a11y.mjs
-var f3 = { Rsco: 0.2126729, Gsco: 0.7151522, Bsco: 0.072175 };
-var a4 = {
-    normBG: 0.56,
-    normTXT: 0.57,
-    revBG: 0.65,
-    revTXT: 0.62,
-    scale: 1.14,
-    loClip: 0.1,
-    offset: 0.027,
-    blkThrs: 0.022,
-    blkClmp: Math.SQRT2,
-    deltaYmin: 0.0005
+var V3 = { srgb: [0.2126729, 0.7151522, 0.072175], p3: [0.228982959480578, 0.691749262585238, 0.0792677779341829] };
+var s3 = { normBG: 0.56, normTXT: 0.57, revBG: 0.65, revTXT: 0.62, scale: 1.14, loClip: 0.1, offset: 0.027, blkThrs: 0.022, blkClmp: 1.414, deltaYmin: 0.0005 };
+var B4 = Math.PI / 180;
+var L3 = (n) => n < 0 ? 0 : n > 1 ? 1 : n;
+var j6 = (n, e, r) => en(...v4(n, e, r));
+var x6 = (n) => {
+  let { r: e, g: r, b: o } = n._mapSrgb(false)._rawRgb();
+  return 0.2126 * l(e) + 0.7152 * l(r) + 0.0722 * l(o);
 };
-function A4(e, t3, n3) {
-    const o3 = (l) => (l / 255) ** 2.4,
-        r = f3.Rsco * o3(e) + f3.Gsco * o3(t3) + f3.Bsco * o3(n3);
-    return r > a4.blkThrs ? r : r + (a4.blkThrs - r) ** a4.blkClmp;
-}
-function p3(e, t3) {
-    const n3 = A4(e.r, e.g, e.b),
-        o3 = A4(t3.r, t3.g, t3.b);
-    if (Math.abs(o3 - n3) < a4.deltaYmin) return 0;
-    if (o3 > n3) {
-        const r = (o3 ** a4.normBG - n3 ** a4.normTXT) * a4.scale;
-        return r < a4.loClip ? 0 : (r - a4.offset) * 100;
-    } else {
-        const r = (o3 ** a4.revBG - n3 ** a4.revTXT) * a4.scale;
-        return r > -0.1 ? 0 : (r + a4.offset) * 100;
+var h6 = (n, e) => {
+  let r = x6(n.over(e)), o = x6(e);
+  return (Math.max(r, o) + 0.05) / (Math.min(r, o) + 0.05);
+};
+var q7 = (n, e$1) => {
+  if (e$1 === "srgb") {
+    let { r: i, g: p, b: m } = n._mapSrgb(false)._rawRgb();
+    return [i / 255, p / 255, m / 255];
+  }
+  let { r, g: o2, b: t, alpha: a } = n._rawRgb(), l2 = l(r), u = l(o2), c = l(t), b = f5(l2, u, c);
+  if (b.some((i) => i < 0 || i > 1)) {
+    let [i, p, m] = en(l2, u, c), d = i > 1 - 0.0000001 ? 1 : i < 0.0000001 ? 0 : i;
+    b = ar({ l: d, a: p, b: m, alpha: a }, M3, j6).linear;
+  }
+  return [o(b[0]), o(b[1]), o(b[2])];
+};
+var X3 = (n, e) => {
+  let [r, o, t] = q7(n, e), [a, l, u] = V3[e], c = a * L3(r) ** 2.4 + l * L3(o) ** 2.4 + u * L3(t) ** 2.4;
+  return c > s3.blkThrs ? c : c + (s3.blkThrs - c) ** s3.blkClmp;
+};
+var _5 = (n, e, r) => {
+  let o = X3(n.over(e), r), t = X3(e, r);
+  if (Math.abs(t - o) < s3.deltaYmin)
+    return 0;
+  if (t > o) {
+    let l = (t ** s3.normBG - o ** s3.normTXT) * s3.scale;
+    return l < s3.loClip ? 0 : (l - s3.offset) * 100;
+  }
+  let a = (t ** s3.revBG - o ** s3.revTXT) * s3.scale;
+  return a > -0.1 ? 0 : (a + s3.offset) * 100;
+};
+var E3 = (n, e$1, r, o2, t, a$1) => {
+  if (a$1 === "srgb") {
+    let { r: i, g: p, b: m } = n.toGamutSrgb({ l: e$1, c: r, h: o2, alpha: t })._rawRgb();
+    return new n({ r: O(i), g: O(p), b: O(m), alpha: t });
+  }
+  let l = { l: e$1, a: r * Math.cos(o2 * B4), b: r * Math.sin(o2 * B4), alpha: t }, [u, c$1, b$1] = ar(l, M3, j6).linear.map((i) => b2(M(o(i), 4)));
+  return n._makeFromLinearSrgb(...v4(u, c$1, b$1), t, false);
+};
+var D4 = (n, e, r, o, t, a) => {
+  let l = (d) => (o === undefined || h6(d, r) >= o) && (t === undefined || Math.abs(_5(d, r, a)) >= t);
+  if (l(e))
+    return e;
+  let { l: u, c, h: b, alpha: i } = A4(e._rawRgb()), p = (d) => {
+    let y = E3(n, d, c, b, i, a);
+    if (!l(y))
+      return null;
+    let M = u, P = d;
+    for (let z = 0;z < 24; z++) {
+      let S = (M + P) / 2, F = E3(n, S, c, b, i, a);
+      l(F) ? (P = S, y = F) : M = S;
     }
-}
-var h3 = (e) => {
-    (e.prototype.luminance = function () {
-        const { r: t3, g: n3, b: o3 } = this._rawRgb();
-        return s(0.2126 * s3(t3 / 255) + 0.7152 * s3(n3 / 255) + 0.0722 * s3(o3 / 255), 4);
-    }),
-        (e.prototype.contrast = function (t3 = '#fff') {
-            const n3 = new e(t3),
-                o3 = n3._rawRgb(),
-                r = this._rawRgb(),
-                s4 = (
-                    r.alpha < 1
-                        ? new e({
-                              r: r.alpha * r.r + (1 - r.alpha) * o3.r,
-                              g: r.alpha * r.g + (1 - r.alpha) * o3.g,
-                              b: r.alpha * r.b + (1 - r.alpha) * o3.b,
-                              alpha: 1
-                          })
-                        : this
-                ).luminance(),
-                c3 = n3.luminance(),
-                i3 = Math.max(s4, c3),
-                m2 = Math.min(s4, c3);
-            return s((i3 + 0.05) / (m2 + 0.05), 2);
-        }),
-        (e.prototype.apcaContrast = function (t3 = '#fff') {
-            const n3 = new e(t3).toRgb(),
-                o3 = this.toRgb(),
-                r =
-                    o3.alpha < 1
-                        ? {
-                              r: o3.alpha * o3.r + (1 - o3.alpha) * n3.r,
-                              g: o3.alpha * o3.g + (1 - o3.alpha) * n3.g,
-                              b: o3.alpha * o3.b + (1 - o3.alpha) * n3.b
-                          }
-                        : o3;
-            return Math.round(p3(r, n3) * 10) / 10;
-        }),
-        (e.prototype.isReadableApca = function (t3 = '#fff', n3 = {}) {
-            const { size: o3 = 'normal' } = n3,
-                r = Math.abs(this.apcaContrast(t3));
-            return o3 === 'large' ? r >= 60 : r >= 75;
-        }),
-        (e.prototype.readableScore = function (t3 = '#fff') {
-            const n3 = this.contrast(t3);
-            return n3 >= 7 ? 'AAA' : n3 >= 4.5 ? 'AA' : n3 >= 3 ? 'AA large' : 'fail';
-        }),
-        (e.prototype.isReadable = function (t3 = '#fff', n3 = {}) {
-            const { level: o3 = 'AA', size: r = 'normal' } = n3,
-                l = this.contrast(t3);
-            return o3 === 'AAA' ? (r === 'large' ? l >= 4.5 : l >= 7) : r === 'large' ? l >= 3 : l >= 4.5;
-        }),
-        (e.prototype.minReadable = function (t3 = '#fff') {
-            const n3 = new e(t3).luminance(),
-                o3 = (n3 + 0.05) / 0.05,
-                r = 1.05 / (n3 + 0.05),
-                l = o3 >= r,
-                s4 = (i3) => (l ? i3.darken(0.01) : i3.lighten(0.01));
-            if (this.contrast(t3) >= 4.5) return this;
-            let c3 = s4(this);
-            for (let i3 = 1; i3 < 100 && !(c3.contrast(t3) >= 4.5); i3++) c3 = s4(c3);
-            return c3;
-        });
+    return y;
+  }, m = x6(e) <= x6(r);
+  return p(m ? 0 : 1) ?? p(m ? 1 : 0);
 };
-var y4 = h3;
+var I4 = (n) => {
+  n.prototype.luminance = function(r = 4) {
+    return M(x6(this), r);
+  };
+  let e = (r, o, t) => {
+    if (!o.isValid())
+      throw H(r, o, true);
+    let a = new n(t);
+    if (!a.isValid())
+      throw H(r, t);
+    return a;
+  };
+  n.prototype.contrast = function(r = "#fff", o = 2) {
+    return M(h6(this, e("contrast", this, r)), o);
+  }, n.prototype.apcaContrast = function(r = "#fff", o = {}) {
+    let { precision: t = 1, space: a = "srgb" } = o;
+    return M(_5(this, e("apcaContrast", this, r), a), t);
+  }, n.prototype.isReadableApca = function(r = "#fff", o = {}) {
+    let { size: t = "normal", space: a = "srgb" } = o, l = Math.abs(_5(this, e("isReadableApca", this, r), a));
+    return t === "large" ? l >= 60 : l >= 75;
+  }, n.prototype.readableScore = function(r = "#fff") {
+    let o = h6(this, e("readableScore", this, r));
+    return o >= 7 ? "AAA" : o >= 4.5 ? "AA" : o >= 3 ? "AA large" : "fail";
+  }, n.prototype.isReadable = function(r = "#fff", o = {}) {
+    let { level: t = "AA", size: a = "normal" } = o, l = h6(this, e("isReadable", this, r));
+    return t === "AAA" ? a === "large" ? l >= 4.5 : l >= 7 : a === "large" ? l >= 3 : l >= 4.5;
+  }, n.prototype.fixContrast = function(r = "#fff", o = {}) {
+    let { apca: t, space: a = "srgb" } = o, l = o.wcag ?? (t === undefined ? 4.5 : undefined);
+    return D4(n, this, e("fixContrast", this, r), l, t, a);
+  }, n.prototype.minReadable = function(r = "#fff") {
+    return this.fixContrast(e("minReadable", this, r)) ?? this;
+  };
+};
+var W3 = I4;
 
 // vendor/colordx-entry.js
-Mr2([y4]);
-globalThis.colordx = Ar2;
+tr2([W3]);
+globalThis.colordx = Z2;
