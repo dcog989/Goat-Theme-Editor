@@ -154,14 +154,6 @@ body:not(.light-theme) .theme-icon.moon-icon {
     display: none;
 }
 
-.theme-toggle-button:focus-visible,
-.import-btn:focus-visible,
-.btn-primary:focus-visible,
-.btn-secondary:focus-visible {
-    outline: 2px solid var(--selected-palette-border);
-    outline-offset: 2px;
-}
-
 .file-inputs {
     display: flex;
     flex-direction: column;
@@ -238,10 +230,6 @@ body:not(.light-theme) .theme-icon.moon-icon {
     background: var(--button-bg-disabled);
     color: var(--button-text-disabled);
     cursor: not-allowed;
-}
-
-.btn-primary:hover:not(:disabled) {
-    background: var(--button-bg-hover);
 }
 
 .btn-export {
@@ -351,6 +339,18 @@ body:not(.light-theme) .theme-icon.moon-icon {
     background: var(--button-bg-hover);
 }
 
+.theme-toggle-button:focus-visible,
+.import-btn:focus-visible,
+.btn-primary:focus-visible,
+.btn-secondary:focus-visible {
+    outline: 2px solid var(--selected-palette-border);
+    outline-offset: 2px;
+}
+
+.btn-primary:hover:not(:disabled) {
+    background: var(--button-bg-hover);
+}
+
 .palette-color-wrapper {
     position: relative;
     display: flex;
@@ -428,14 +428,14 @@ body:not(.light-theme) .theme-icon.moon-icon {
     z-index: 10;
 }
 
-.palette-color-wrapper:hover .palette-color-delete-btn {
-    opacity: 1;
-}
-
 .palette-color-delete-btn:hover {
     background: #ff6347;
     color: white;
     border-color: #ff6347;
+}
+
+.palette-color-wrapper:hover .palette-color-delete-btn {
+    opacity: 1;
 }
 
 button {
