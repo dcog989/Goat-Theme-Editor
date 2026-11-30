@@ -1,6 +1,14 @@
 pre-commit:
+  parallel: true
   commands:
     biome:
       glob: "*.{js,jsx,ts,tsx,css,html,json}"
       run: just format-staged {staged_files}
       stage_fixed: true
+    typos:
+      run: just lint-typos-staged {staged_files}
+
+commit-msg:
+  commands:
+    cog:
+      run: just commit-check {1}
