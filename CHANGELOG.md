@@ -3,6 +3,24 @@
 Version history of notable project changes, using [conventional commits](https://www.conventionalcommits.org/):
 
 - - -
+## v0.2.1 - 2026-12-04
+#### Bug Fixes
+- (**scripts**) make sync_version.sh executable - (7a28f23) - dcog989
+- (**taplo**) match excludes in nested directories - (fbb54b1) - dcog989
+#### Continuous Integration
+- (**dependabot**) generate conventional commit messages - (a8116c2) - dcog989
+- (**release**) check the tag against the manifest - (cbd6cd0) - dcog989
+- (**release**) extract notes from CHANGELOG and verify the tag version - (875fa02) - dcog989
+- disable setup-go module cache - (ace064a) - dcog989
+#### Miscellaneous Chores
+- (**cog**) add the cog.toml header - (cd9a5cd) - dcog989
+- (**cog**) adopt the minimal cog.toml format - (b2a024b) - dcog989
+- (**deps**) Bump taiki-e/install-action from 2.90.11 to 2.90.12 in the actions group - (9847e7a) - dependabot[bot]
+- sync formatter setup from scaffold - (97d6e96) - dcog989
+- sync .gitignore from scaffold - (70da847) - dcog989
+
+- - -
+
 ## v0.2.0 - 2026-11-30
 #### Documentation
 - tidy, refine - (b5fa78a) - dcog989
